@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/juridisk", "/kontakt", "/veiledning", "/guide", "/video/"],
+        allow: ["/", "/juridisk", "/cookies", "/kontakt", "/veiledning", "/guide", "/video/"],
         disallow: [
           "/api/",
           "/internt",

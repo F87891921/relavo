@@ -335,7 +335,7 @@ export const JURIDISK: Seksjon[] = [
       },
       {
         "t": "p",
-        "v": "Bruk av informasjonskapsler reguleres av ekomloven § 2-7 b. Nødvendige kapsler krever ikke samtykke. Skulle vi senere ta i bruk andre kapsler, ber vi om samtykke først."
+        "v": "Bruk av informasjonskapsler reguleres av ekomloven § 2-7 b. Nødvendige kapsler krever ikke samtykke. Skulle vi senere ta i bruk andre kapsler, ber vi om samtykke først. En full oversikt over hvilke kapsler vi bruker finner du på relavo.no/cookies."
       },
       {
         "t": "h3",

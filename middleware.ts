@@ -145,6 +145,7 @@ export async function middleware(request: NextRequest) {
     "/tofaktor",
     "/kontakt",
     "/juridisk",
+    "/cookies",
     "/veiledning",
     "/guide",
     "/video",

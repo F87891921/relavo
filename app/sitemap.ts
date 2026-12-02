@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { sti: "", endret: "2026-11-15" },
     { sti: "/juridisk", endret: "2026-11-15" },
     { sti: "/kontakt", endret: "2026-11-06" },
+    { sti: "/cookies", endret: "2026-12-02" },
   ].map(({ sti, endret }) => ({
     url: `https://relavo.no${sti}`,
     lastModified: new Date(endret),

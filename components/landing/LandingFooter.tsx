@@ -36,7 +36,7 @@ export function LandingFooter({ forsprak }: { forsprak?: Sprak } = {}) {
             <Link href="/veiledning">Veiledning</Link>
             <Link href="/juridisk#vilkar">{t.foot.vilkar}</Link>
             <Link href="/juridisk#personvern">{t.foot.personvern}</Link>
-            <Link href="/juridisk#cookies">{t.foot.cookies}</Link>
+            <Link href="/cookies">{t.foot.cookies}</Link>
             <Link href="/kontakt">{t.foot.kontakt}</Link>
           </div>
         </div>
