@@ -18,7 +18,18 @@ import { Rullenav } from "@/components/landing/Rullenav";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://relavo.no" },
-  openGraph: { url: "https://relavo.no" },
+  // openGraph her erstatter hele objektet fra rotoppsettet (ikke flettet),
+  // så alt må stå med.
+  openGraph: {
+    url: "https://relavo.no",
+    siteName: "Relavo",
+    locale: "nb_NO",
+    type: "website",
+    title: "Relavo — leverandørkontroll for offentlige anskaffelser",
+    description:
+      "Kontroller leverandører mot offentlige registre og lagre resultatet som dokumentasjon på kontrollplikten i § 5i. Sanksjon, PEP og leverandørkjede i én rapport.",
+    images: [{ url: "https://relavo.no/brand/og.png", width: 1200, height: 630, alt: "Relavo — Kontrollen du må gjøre. Beviset du må ha." }],
+  },
 };
 
 // Strukturerte data for forsiden: hvem som står bak, og hva siden er.
