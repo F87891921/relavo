@@ -1,0 +1,19 @@
+# Relavo
+
+> Relavo er en norsk tjeneste for leverandørkontroll i offentlige anskaffelser. Du legger inn organisasjonsnummeret, og Relavo kontrollerer leverandøren mot offentlige registre og lagrer resultatet som dokumentasjon på kontrollplikten. Relavo er et beslutningsstøtte. Den endelige vurderingen gjør kunden.
+
+## Hva Relavo gjør
+- Kontrollerer leverandører mot Enhetsregisteret, sanksjonslister, renholdsregisteret og skatteattest, med kilde og dato på hver linje.
+- Viser leverandørkjeden ledd for ledd, og flagger kjeder som overskrider grensen på to ledd i bygg, anlegg og renhold.
+- Regner avvik mot median ved unormalt lave tilbud.
+- Lagrer hver kontroll slik at den kan dokumenteres i etterkant.
+
+## Sider
+- [Forside](https://relavo.no): oversikt, priser og vanlige spørsmål
+- [Se hvordan Relavo fungerer](https://relavo.no/guide): to minutter med tekst og undertekster
+- [Veiledning](https://relavo.no/veiledning): leverandørkontroll, seriøsitetskrav, kjedeansvar, skatteattest, HMS-kort og mer
+- [Vilkår og personvern](https://relavo.no/juridisk)
+- [Kontakt](https://relavo.no/kontakt)
+
+## Merk
+Relavo kontrollerer selskaper, ikke enkeltpersoner. Det som bare er oppgitt av leverandøren, står som egenerklæring. Det som ikke er kontrollert, står som ikke kontrollert.

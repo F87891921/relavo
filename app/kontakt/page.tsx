@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   title: "Kontakt Relavo",
   description:
     "Spørsmål om leverandørkontroll, priser eller personvern? Send oss en melding.",
+  alternates: { canonical: "https://relavo.no/kontakt" },
+  openGraph: {
+    url: "https://relavo.no/kontakt",
+    title: "Kontakt Relavo",
+    description: "Spørsmål om leverandørkontroll, priser eller personvern? Send oss en melding.",
+    images: ["https://relavo.no/brand/og.png"],
+  },
 };
 
 export default function KontaktSide({

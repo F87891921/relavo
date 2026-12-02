@@ -7,10 +7,15 @@ import { OPPDATERT, VEILEDNINGER } from "./veiledning/innhold";
  * sitemap som sier «endret nå» ved hvert bygg lærer Google å ignorere datoen.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const nå = new Date();
-  const faste = ["", "/juridisk", "/kontakt"].map((sti) => ({
+  // Datoen innholdet sist ble endret, ikke byggetidspunktet. Endres forsiden,
+  // vilkårene eller kontaktsiden, flyttes datoen her.
+  const faste = [
+    { sti: "", endret: "2026-11-15" },
+    { sti: "/juridisk", endret: "2026-11-15" },
+    { sti: "/kontakt", endret: "2026-11-06" },
+  ].map(({ sti, endret }) => ({
     url: `https://relavo.no${sti}`,
-    lastModified: nå,
+    lastModified: new Date(endret),
   }));
   const veiledning = [
     { url: "https://relavo.no/guide", lastModified: new Date(OPPDATERT) },

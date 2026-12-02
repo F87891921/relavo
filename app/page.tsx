@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ord } from "@/lib/sprak";
 import { renholdstall } from "@/lib/renholdstall";
 import "./landing.css";
@@ -15,6 +16,45 @@ import { LandingFooter } from "@/components/landing/LandingFooter";
 import { Avslojning } from "@/components/landing/Avslojning";
 import { Rullenav } from "@/components/landing/Rullenav";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "https://relavo.no" },
+  openGraph: { url: "https://relavo.no" },
+};
+
+// Strukturerte data for forsiden: hvem som står bak, og hva siden er.
+const STRUKTURERTE_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://relavo.no/#organisasjon",
+      name: "Relavo",
+      url: "https://relavo.no",
+      logo: "https://relavo.no/brand/relavo-logo.png",
+      email: "hej@lodtech.se",
+      parentOrganization: { "@type": "Organization", name: "Lod Tech AB" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://relavo.no/#nettsted",
+      url: "https://relavo.no",
+      name: "Relavo",
+      inLanguage: "nb-NO",
+      publisher: { "@id": "https://relavo.no/#organisasjon" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Relavo",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description:
+        "Leverandørkontroll for offentlige anskaffelser: kontroll mot offentlige registre, sanksjons- og PEP-treff og leverandørkjeden, lagret som dokumentasjon.",
+      url: "https://relavo.no",
+      inLanguage: "nb-NO",
+    },
+  ],
+};
+
 /**
  * Forsiden, portet fra relavo-landing.html. Innloggingsmodalen med
  * demokontoer er byttet mot den ekte /logg-inn-ruten, som går mot
@@ -30,6 +70,10 @@ export default async function Hjemmeside() {
 
   return (
     <div className="landing">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTURERTE_DATA) }}
+      />
       <Avslojning />
       <Rullenav />
       <LandingNav />

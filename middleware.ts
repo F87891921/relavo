@@ -150,6 +150,8 @@ export async function middleware(request: NextRequest) {
     "/video",
     "/robots.txt",
     "/sitemap.xml",
+    "/llms.txt",
+    "/brand",
     "/api/kommune",
     "/api/feil",
     "/api/stripe/webhook",
@@ -160,7 +162,18 @@ export async function middleware(request: NextRequest) {
     ...TOKENSIDER,
   ];
   const apen = APNE.some((p) => sti === p || sti.startsWith(`${p}/`));
-  const beskyttet = !apen;
+
+  // Bare ruter som finnes og er låst, sendes til innlogging. En adresse som
+  // ikke finnes, skal gi 404, ikke en omvei via /logg-inn som ender i 200:
+  // da ser søkemotorene en uendelig rekke gyldige sider (soft-404).
+  const LAST = [
+    "/anskaffelser", "/avvik", "/bulk", "/espd", "/jav", "/kjede", "/konto",
+    "/kontroll", "/leverandorer", "/ny-kontroll", "/oversikt", "/support",
+    "/tilbud", "/betaling", "/velkommen", "/venter", "/nytt-passord",
+    "/internt", "/api",
+  ];
+  const finnes = LAST.some((p) => sti === p || sti.startsWith(`${p}/`));
+  const beskyttet = !apen && finnes;
 
   if (beskyttet && !user) {
     const url = request.nextUrl.clone();

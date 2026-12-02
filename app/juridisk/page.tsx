@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: "Relavo — vilkår og personvern",
   description:
     "Brukervilkår, personvernerklæring, databehandleravtale og informasjon om informasjonskapsler for Relavo.",
+  alternates: { canonical: "https://relavo.no/juridisk" },
+  openGraph: {
+    url: "https://relavo.no/juridisk",
+    title: "Relavo — vilkår og personvern",
+    description: "Brukervilkår, personvernerklæring, databehandleravtale og informasjon om informasjonskapsler for Relavo.",
+    images: ["https://relavo.no/brand/og.png"],
+  },
 };
 
 /**
