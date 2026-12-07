@@ -83,7 +83,22 @@ export default async function Hjemmeside() {
     <div className="landing">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTURERTE_DATA) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUKTURERTE_DATA).replace(/</g, "\\u003c") }}
+      />
+      {/* Samme spørsmål som vises i Faq-seksjonen under, slik at søk og AI-svar kan sitere dem. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: t.faq.sporsmal.map(({ q, a }) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
       />
       <Avslojning />
       <Rullenav />
