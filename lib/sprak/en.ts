@@ -531,7 +531,7 @@ export const en: Ordbok = {
     navn: "Name", rolle: "Role", lagtTil: "Added",
     opplysning: "Detail", verdi: "Value",
     hva: "What", nar: "When", tidspunkt: "Time", utlostAv: "Triggered by",
-    resultat: "Result", demodata: "from the prototype's demo data",
+    resultat: "Result",
   },
   risiko: { lav: "Low", middels: "Medium", hoy: "High" },
   oversikt: {

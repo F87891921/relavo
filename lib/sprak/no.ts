@@ -540,7 +540,7 @@ export const no = {
     navn: "Navn", rolle: "Rolle", lagtTil: "Lagt til",
     opplysning: "Opplysning", verdi: "Verdi",
     hva: "Hva", nar: "Når", tidspunkt: "Tidspunkt", utlostAv: "Utløst av",
-    resultat: "Resultat", demodata: "fra prototypens demodata",
+    resultat: "Resultat",
   },
   risiko: { lav: "Lav", middels: "Middels", hoy: "Høy" },
   oversikt: {
