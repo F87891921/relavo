@@ -8,7 +8,8 @@ import { ord } from "@/lib/sprak";
 import { kredittvurder } from "@/lib/kreditt";
 import { grunnUrl } from "@/lib/url";
 import { sendEpost, epostOppsatt } from "@/lib/epost";
-import { tilbudBrev } from "@/lib/epostbrev";
+import { tilbudBrev, kontaktSvarBrev } from "@/lib/epostbrev";
+import { RELAVO } from "@/lib/relavo";
 import { erSprak } from "@/lib/sprak/felles";
 import { offertnummer, regnUt } from "@/lib/offert";
 
@@ -380,6 +381,47 @@ export async function settBehandlet(id: string, behandlet: boolean): Promise<Sva
     .eq("id", id);
   if (error) return { ok: false, feil: error.message };
   revalidatePath("/internt/kontakt");
+  return { ok: true };
+}
+
+/**
+ * Svar på en henvendelse direkte fra admin. Svaret lagres først og sendes
+ * så som e-post fra post@relavo.no, med samme adresse som svar-til, slik at
+ * kunden kan svare videre. Henvendelsen merkes som behandlet.
+ *
+ * Feiler sendingen, beholder vi svaret, men merker at e-posten ikke gikk,
+ * og sier det — grensesnittet skal aldri påstå at noe er sendt når det ikke er det.
+ */
+export async function svarPaaHenvendelse(id: string, tekst: string): Promise<Svar> {
+  const { supabase, user, profil } = await krevAnsatt();
+  const innhold = tekst.trim();
+  if (innhold.length < 2) return { ok: false, feil: ord().feil.skrivMerOmHva };
+
+  const { data: h, error: hentFeil } = await supabase
+    .from("kontakt_henvendelser")
+    .select("navn, epost, melding")
+    .eq("id", id)
+    .single();
+  if (hentFeil || !h) return { ok: false, feil: hentFeil?.message ?? "Fant ikke henvendelsen." };
+
+  const avsender = profil.navn?.trim() || "Relavo";
+  const { data: rad, error } = await supabase
+    .from("kontakt_svar")
+    .insert({ henvendelse_id: id, tekst: innhold, fra_navn: avsender, sendt_av: user.id })
+    .select("id")
+    .single();
+  if (error || !rad) return { ok: false, feil: error?.message ?? "Kunne ikke lagre svaret." };
+
+  const brev = kontaktSvarBrev({ navn: h.navn, tekst: innhold, opprinnelig: h.melding, avsender });
+  const sendt = await sendEpost({ til: h.epost, ...brev, svarTil: RELAVO.epost });
+
+  if (sendt.ok) {
+    await supabase.from("kontakt_svar").update({ epost_sendt: true }).eq("id", rad.id);
+    await supabase.from("kontakt_henvendelser").update({ behandlet: true }).eq("id", id);
+  }
+
+  revalidatePath("/internt/kontakt");
+  if (!sendt.ok) return { ok: false, feil: `Svaret er lagret, men e-posten ble ikke sendt: ${sendt.feil}` };
   return { ok: true };
 }
 

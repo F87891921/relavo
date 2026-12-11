@@ -3,6 +3,7 @@ import { StaffShell } from "@/components/StaffShell";
 import { Side, Sidehode, Kort, Tabell, Merke, Tall, Rad } from "@/components/ui";
 import { kontaktKategoriTekst } from "@/lib/sak";
 import { MarkerBehandlet } from "@/components/internt/MarkerBehandlet";
+import { KontaktSvar, type TidligereSvar } from "@/components/internt/KontaktSvar";
 
 export default async function InterntKontaktSide() {
   const { supabase, t } = await krevAnsatt();
@@ -11,6 +12,18 @@ export default async function InterntKontaktSide() {
     .from("kontakt_henvendelser")
     .select("id, navn, epost, organisasjon, telefon, kategori, melding, behandlet, opprettet, sprak")
     .order("opprettet", { ascending: false });
+
+  // Tabellen finnes ikke før migrasjon 0044 er kjørt; da vises siden som før.
+  const { data: svarRader } = await supabase
+    .from("kontakt_svar")
+    .select("id, henvendelse_id, tekst, fra_navn, epost_sendt, opprettet")
+    .order("opprettet", { ascending: true });
+  const svarPer = new Map<string, TidligereSvar[]>();
+  for (const r of svarRader ?? []) {
+    const liste = svarPer.get(r.henvendelse_id) ?? [];
+    liste.push(r);
+    svarPer.set(r.henvendelse_id, liste);
+  }
 
   const alle = henvendelser ?? [];
   const nya = alle.filter((h) => !h.behandlet);
@@ -68,9 +81,10 @@ export default async function InterntKontaktSide() {
               <Merke key="k" tone={h.kategori === "demo" ? "aksent" : "noytral"}>
                 {kontaktKategoriTekst(h.kategori)}
               </Merke>,
-              <span key="m" className="text-dim whitespace-pre-line block max-w-[46ch]">
-                {h.melding}
-              </span>,
+              <div key="m">
+                <span className="text-dim whitespace-pre-line block max-w-[46ch]">{h.melding}</span>
+                <KontaktSvar id={h.id} epost={h.epost} svar={svarPer.get(h.id) ?? []} />
+              </div>,
               <span key="i" className="text-faint whitespace-nowrap">
                 {new Date(h.opprettet).toLocaleDateString("sv-SE")}
               </span>,

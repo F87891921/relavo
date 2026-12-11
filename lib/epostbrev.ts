@@ -108,6 +108,15 @@ export const henvendelseBrev = (o: {
     knapp: { tekst: "Åpne henvendelsen", lenke: o.lenke },
   });
 
+/** Svaret vårt på en henvendelse fra kontaktskjemaet. Alltid norsk: kundene ser bare norsk. */
+export const kontaktSvarBrev = (o: { navn: string; tekst: string; opprinnelig: string; avsender: string }) =>
+  ferdig("Svar fra Relavo", {
+    hei: `Hei ${o.navn.split(" ")[0]},`,
+    avsnitt: [o.tekst],
+    signatur: `Med vennlig hilsen\n${o.avsender}\nRelavo`,
+    liten: [`Du skrev:\n${o.opprinnelig}`, "Svar på denne e-posten hvis du har flere spørsmål."],
+  });
+
 export const overvakingBrev = (o: {
   sprak: Sprak;
   hendelser: { navn: string; slag: string; haster: boolean }[];

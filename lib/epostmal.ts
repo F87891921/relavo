@@ -67,7 +67,7 @@ export function brevHtml(o: Brev) {
     smaa.push(
       `<p style="margin:0 0 6px 0;">${esc(o.visLenke)}</p><p style="margin:0 0 18px 0;word-break:break-all;"><a href="${esc(o.knapp?.lenke ?? "")}" style="color:#654b70;">${esc(o.knapp?.lenke ?? "")}</a></p>`,
     );
-  for (const l of o.liten ?? []) smaa.push(`<p style="margin:0 0 10px 0;">${esc(l)}</p>`);
+  for (const l of o.liten ?? []) smaa.push(`<p style="margin:0 0 10px 0;">${esc(l).replace(/\n/g, "<br>")}</p>`);
   if (smaa.length)
     deler.push(`<tr><td style="padding:0 40px 10px 40px;font-family:${FONT};font-size:13px;line-height:1.6;color:#8a8289;">${smaa.join("")}</td></tr>`);
   if (o.signatur) deler.push(rad(`<p style="margin:14px 0 24px 0;">${esc(o.signatur).replace(/\n/g, "<br>")}</p>`));
