@@ -32,6 +32,12 @@ export const RELAVO = {
   epost: process.env.NEXT_PUBLIC_RELAVO_EPOST?.trim() || "post@relavo.no",
   nett: "relavo.no",
 
+  /** Relavos egne profiler. Brukes i bunnraden og i de strukturerte dataene. */
+  sosiale: {
+    linkedin: "https://www.linkedin.com/company/relavo-no/",
+    instagram: "https://www.instagram.com/relavo.no/",
+  },
+
   /** Signaturrett og daglig leder, ifølge firmaattesten. */
   signatur: "Milad Yalda Korkis",
 } as const;

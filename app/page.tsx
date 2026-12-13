@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ord } from "@/lib/sprak";
 import { renholdstall } from "@/lib/renholdstall";
+import { RELAVO } from "@/lib/relavo";
 import "./landing.css";
 
 import { LandingNav } from "@/components/landing/LandingNav";
@@ -43,6 +44,7 @@ const STRUKTURERTE_DATA = {
       url: "https://relavo.no",
       logo: "https://relavo.no/brand/relavo-logo.png",
       email: "hej@lodtech.se",
+      sameAs: [RELAVO.sosiale.linkedin, RELAVO.sosiale.instagram],
       parentOrganization: { "@type": "Organization", name: "Lod Tech AB" },
     },
     {
