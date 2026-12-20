@@ -38,6 +38,7 @@ export default async function BetalingKlar({
         p_okt: svar.data.id,
         p_org: profil.organisasjon_id,
         p_kunde: svar.data.customer,
+        p_plan: svar.data.metadata?.plan ?? null,
       });
   }
 

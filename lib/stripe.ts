@@ -81,6 +81,8 @@ export function opprettKasseokt(o: {
   avbruttUrl: string;
   referanse: string;
   organisasjonId?: string;
+  /** Planen betalingen gjelder. Følger økten, så betalingen åpner akkurat den planen. */
+  plan?: string;
   /** Id-en til en Relavo-kampanjekode, funnet med finnRabattkode. */
   rabattkodeId?: string;
 }) {
@@ -91,6 +93,7 @@ export function opprettKasseokt(o: {
   p.set("customer_email", o.epost);
   p.set("client_reference_id", o.referanse);
   if (o.organisasjonId) p.set("metadata[organisasjon_id]", o.organisasjonId);
+  if (o.plan) p.set("metadata[plan]", o.plan);
   // Rabattkoden skrives inn hos oss, ikke på Stripes side: kontoen deles med
   // ISO-kollen, og Stripes eget felt tar imot alle kodene i kontoen. Bare koder
   // merket app=relavo slipper gjennom (se finnRabattkode).

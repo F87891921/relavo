@@ -225,7 +225,7 @@ export async function bestillSletting(bekreftNavn: string): Promise<Svar> {
 
   const { data: org } = await supabase
     .from("organisasjoner")
-    .select("navn, stripe_kunde_id")
+    .select("navn, stripe_kunde_id, status, slettes_den, status_for_sletting")
     .eq("id", profil.organisasjon_id)
     .maybeSingle();
   if (!org || bekreftNavn.trim().toLowerCase() !== org.navn.trim().toLowerCase())
@@ -237,7 +237,13 @@ export async function bestillSletting(bekreftNavn: string): Promise<Svar> {
   const dato = new Date(Date.now() + ANGREFRIST_DAGER * 86_400_000).toISOString();
   const { error } = await db
     .from("organisasjoner")
-    .update({ status: "stengt", slettes_den: dato })
+    // Statusen fra før huskes, så den som angrer kommer tilbake dit de var —
+    // ikke til en åpen konto de aldri har betalt for.
+    .update({
+      status: "stengt",
+      slettes_den: dato,
+      status_for_sletting: org.slettes_den ? (org.status_for_sletting ?? "stengt") : org.status,
+    })
     .eq("id", profil.organisasjon_id);
   if (error) return { ok: false, feil: error.message };
 
@@ -260,12 +266,17 @@ export async function angreSletting(): Promise<Svar> {
   const db = admin();
   const { data: org } = await db
     .from("organisasjoner")
-    .select("slettes_den")
+    .select("slettes_den, status_for_sletting")
     .eq("id", profil.organisasjon_id)
     .maybeSingle();
   if (!org?.slettes_den || new Date(org.slettes_den) < new Date())
     return { ok: false, feil: ord().datakort.forSent };
-  await db.from("organisasjoner").update({ status: "aktiv", slettes_den: null }).eq("id", profil.organisasjon_id);
+  // Tilbake til statusen fra før slettingen ble bestilt. Mangler den, åpnes ikke kontoen:
+  // da må vi se på den selv.
+  await db
+    .from("organisasjoner")
+    .update({ status: org.status_for_sletting ?? "stengt", slettes_den: null, status_for_sletting: null })
+    .eq("id", profil.organisasjon_id);
   revalidatePath("/", "layout");
   return { ok: true };
 }

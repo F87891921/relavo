@@ -10,7 +10,7 @@ import { erRenholdsbransje, tolkStatus } from "@/lib/renhold";
 import { hentSentralgodkjenning, type Sentralgodkjenning } from "@/lib/dibk";
 import { screenSanksjoner, type Sanksjonstreff } from "@/lib/screening";
 import { ord } from "@/lib/sprak";
-import { grenseFeil } from "@/lib/grenser";
+import { grenseFeil, hentGrenser } from "@/lib/grenser";
 import { hentRegnskap } from "@/lib/regnskap";
 import { lagIndikatorer } from "@/lib/indikatorer";
 import { proffIndikatorer, kreditStatus } from "@/lib/proff";
@@ -26,6 +26,11 @@ import { orgnrFeil, brregFeil } from "@/lib/orgnrtekst";
  */
 export async function kjorKontroll(svar: Svar): Promise<Resultat> {
   const { supabase, profil, user } = await krevProfil();
+
+  // Kvoten sjekkes før oppslagene. Proff koster per oppslag, og basen stopper
+  // først når kontrollen lagres — da er pengene allerede brukt.
+  const grenser = await hentGrenser(supabase, profil.organisasjon_id);
+  if (grenser.kontrollerIgjen === 0) return { ok: false, feil: ord().grenser.feilKontroll };
 
   const validering = validerOrgnr(svar.orgnr);
   if (!validering.ok) return { ok: false, feil: orgnrFeil(ord(), validering.feil) };

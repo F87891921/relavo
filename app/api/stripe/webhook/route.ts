@@ -120,6 +120,8 @@ export async function POST(req: NextRequest) {
         p_okt: okt.id,
         p_org: org,
         p_kunde: okt.customer ?? null,
+        // Planen kunden betalte for. Uten den kunne planen byttes etter at kassen var åpnet.
+        p_plan: okt.metadata?.plan ?? null,
       });
       // 500 gjør at Stripe prøver igjen. Det er riktig: en betaling vi ikke fikk registrert må ikke gå tapt.
       if (error) {

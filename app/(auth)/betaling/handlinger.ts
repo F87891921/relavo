@@ -96,6 +96,7 @@ export async function bestill(
     avbruttUrl: `${base}/betaling?avbrutt=1`,
     referanse: user.id,
     organisasjonId: profil.organisasjon_id,
+    plan,
     rabattkodeId,
   });
 

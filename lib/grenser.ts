@@ -14,7 +14,7 @@ export type Grenser = {
 export async function hentGrenser(supabase: SupabaseClient, orgId: string): Promise<Grenser> {
   const { data: org } = await supabase
     .from("organisasjoner")
-    .select("plan, kontroller_kjopt")
+    .select("plan, kontroller_kjopt, kontroller_brukt")
     .eq("id", orgId)
     .maybeSingle();
 
@@ -27,8 +27,8 @@ export async function hentGrenser(supabase: SupabaseClient, orgId: string): Prom
     levN = count ?? 0;
   }
   if (org?.plan === "engangs") {
-    const { count } = await supabase.from("kontroller").select("id", { count: "exact", head: true });
-    kontrollerIgjen = Math.max(0, (org.kontroller_kjopt ?? 0) - (count ?? 0));
+    // Det som er brukt, ikke det som finnes: en slettet kontroll gir ikke en ny.
+    kontrollerIgjen = Math.max(0, (org.kontroller_kjopt ?? 0) - (org.kontroller_brukt ?? 0));
   }
   return { plan: org?.plan ?? null, levN, levMaks, kontrollerIgjen };
 }
