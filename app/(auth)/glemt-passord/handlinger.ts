@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { admin } from "@/lib/supabase/admin";
+import { innenforGrense, klientIp } from "@/lib/forsok";
 import { sendEpost } from "@/lib/epost";
 import { ord, aktivtSprak } from "@/lib/sprak";
 import { glemtPassordBrev } from "@/lib/epostbrev";
@@ -28,6 +29,11 @@ export async function glemtPassord(epost: string): Promise<GlemtSvar> {
     console.warn("glemt-passord: ugyldig adresse, ingenting sendt");
     return "ukjent";
   }
+
+  // Samme adresse kan ikke få mer enn tre brev i timen, og samme avsender ikke prøve mer enn ti adresser.
+  // Brevet som alt er sendt gjelder fortsatt, så svaret til den første er «sendt».
+  if (!(await innenforGrense("glemt-ip", klientIp(), 10, 3600))) return "feil";
+  if (!(await innenforGrense("glemt-epost", adresse, 3, 3600))) return "sendt";
 
   const { data, error } = await admin().auth.admin.generateLink({
     type: "recovery",

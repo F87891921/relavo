@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { innenforGrense, klientIp } from "@/lib/forsok";
 import { varsleOssOmHenvendelse } from "@/lib/varsling";
 import { ord, aktivtSprak } from "@/lib/sprak";
 
@@ -27,6 +28,10 @@ export async function sendHenvendelse(fd: FormData): Promise<Svar> {
   // Enkel sperre mot skjemaroboter: et felt mennesker ikke ser og derfor
   // aldri fyller ut.
   if (t(fd, "nettsted")) return { ok: true };
+
+  // Hver henvendelse gir et varsel til oss. Fem i timen fra samme avsender er nok for et menneske.
+  if (!(await innenforGrense("kontakt", klientIp(), 5, 3600)))
+    return { ok: false, feil: ord().feil.forMangeForsok };
 
   const supabase = createClient();
 

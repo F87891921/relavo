@@ -78,6 +78,7 @@ export const en: Ordbok = {
     navnTomt: "The name cannot be empty.",
     rolleKreves: "The role must be filled in.",
     ugyldigEpost: "Enter a valid email address.",
+    forMangeForsok: "Too many attempts in a short time. Wait a little and try again.",
     engangsIkkeKommune: "Municipalities buy a subscription, not single controls. Go back and choose Municipality.",
     kommuneDomene: "Municipal users must have the municipality's email address (@{domene}). If you need to add a consultant or a user with another address, get in touch.",
     tofaktorIkkePa: "Two-factor is not turned on.",

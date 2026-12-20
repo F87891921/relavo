@@ -78,6 +78,7 @@ export const sv: Ordbok = {
     navnTomt: "Namnet får inte vara tomt.",
     rolleKreves: "Rollen måste fyllas i.",
     ugyldigEpost: "Skriv en giltig e-postadress.",
+    forMangeForsok: "För många försök på kort tid. Vänta en stund och försök igen.",
     engangsIkkeKommune: "Kommuner köper abonnemang, inte enkelkontroll. Gå tillbaka och välj Kommune.",
     kommuneDomene: "Kommunala användare måste ha kommunens e-postadress (@{domene}). Behöver du lägga till en konsult eller en användare med en annan adress, hör av dig.",
     tofaktorIkkePa: "Tvåfaktor är inte påslaget.",

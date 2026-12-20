@@ -1,5 +1,6 @@
 "use server";
 
+import { innenforGrense } from "@/lib/forsok";
 import { revalidatePath } from "next/cache";
 import { krevProfil } from "@/lib/tilgang";
 import { validerOrgnr } from "@/lib/orgnr";
@@ -101,6 +102,11 @@ export async function beOmKjede(leddId: string, epost: string): Promise<Svar> {
 
   const adresse = epost.trim().toLowerCase();
   if (adresse && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(adresse)) return { ok: false, feil: o.feil.ugyldigEpost };
+
+  // Brevet går fra vår avsender til en adresse kunden skriver inn. Hundre i døgnet per kunde
+  // dekker en stor leverandørkjede, og hindrer at kontoen brukes til å sende e-post i mengder.
+  if (adresse && !(await innenforGrense("kjede-epost", profil.organisasjon_id, 100, 86_400)))
+    return { ok: false, feil: o.feil.forMangeForsok };
 
   const frist = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
   const { data: f, error } = await supabase

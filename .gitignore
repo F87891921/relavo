@@ -12,3 +12,6 @@ supabase/.temp/
 .claude/
 .next-sjekk
 epost-forhandsvisning.html
+
+# Kontaktlister med personopplysninger hører ikke hjemme i git.
+markedsforing/kontaktliste*.xlsx

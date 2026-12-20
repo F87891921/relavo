@@ -1,5 +1,6 @@
 "use server";
 
+import { innenforGrense, klientIp } from "@/lib/forsok";
 import { createClient } from "@/lib/supabase/server";
 import { admin } from "@/lib/supabase/admin";
 import { manglendeKrav, KRAV } from "@/lib/passord";
@@ -52,6 +53,10 @@ async function lagKonto(
       feil: ord().feil.passordMangler.replace("{krav}", tekst),
     };
   }
+
+  // Ti kontoer i timen fra samme adresse er mer enn noe kontor trenger, og nok til å stoppe en robot.
+  if (!(await innenforGrense("registrer", klientIp(), 10, 3600)))
+    return { ok: false, feil: ord().feil.forMangeForsok };
 
   const { data, error } = await admin().auth.admin.createUser({
     email: epost,

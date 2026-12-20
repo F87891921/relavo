@@ -87,6 +87,7 @@ export const no = {
     navnTomt: "Navnet kan ikke være tomt.",
     rolleKreves: "Rollen må fylles ut.",
     ugyldigEpost: "Skriv en gyldig e-postadresse.",
+    forMangeForsok: "For mange forsøk på kort tid. Vent litt og prøv igjen.",
     engangsIkkeKommune: "Kommuner kjøper abonnement, ikke enkeltkontroll. Gå tilbake og velg Kommune.",
     kommuneDomene: "Kommunale brukere må ha kommunens e-postadresse (@{domene}). Trenger du å legge til en konsulent eller en bruker med en annen adresse, ta kontakt med oss.",
     tofaktorIkkePa: "Tofaktor er ikke slått på.",
